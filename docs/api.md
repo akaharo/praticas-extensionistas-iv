@@ -20,3 +20,33 @@ curl -H "apikey: $SUPABASE_PUBLISHABLE_KEY" "$SUPABASE_URL/rest/v1/rpc/list_requ
 ```
 
 Em caso de disputa por um aceite ou de ação sobre situação incompatível, a API devolve HTTP 409. Uma operação restrita exige sessão e permissão. Parâmetros fora dos limites são rejeitados pelo PostgreSQL. A migração e o teste transacional estão em [supabase](../supabase/).
+
+## Exemplo de um pedido
+
+O corpo JSON abaixo é um exemplo de `POST /rest/v1/rpc/create_request` com uma conta autenticada.
+
+```json
+{
+  "p_title": "Cadeira com pé solto",
+  "p_category": "Móveis",
+  "p_district": "Centro",
+  "p_description": "Uma das pernas ficou bamba.",
+  "p_contact": null
+}
+```
+
+A resposta é o UUID do pedido, em JSON. Depois da gravação, `GET /rest/v1/rpc/list_requests` retorna uma lista com itens como o do exemplo abaixo.
+
+```json
+{
+  "id": "26be536c-692a-48b2-9dd0-de77a5038eaf",
+  "title": "Cadeira com pé solto",
+  "category": "Móveis",
+  "district": "Centro",
+  "description": "Uma das pernas ficou bamba.",
+  "status": "aberto",
+  "created_at": "2026-12-06T19:00:00+00:00"
+}
+```
+
+O identificador pode ser usado como `p_id` em `transition_request`. Quando um voluntário chama a função com `p_action` igual a `accept`, o pedido passa de `aberto` para `aceito`. Uma nova leitura mostra a mudança.
