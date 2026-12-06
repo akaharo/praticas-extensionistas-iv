@@ -2,7 +2,7 @@ const cacheName = 'conserta-bairro-static-__BUILD_VERSION__';
 const assets = [
   './', './index.html', './app.js', './api.js', './config.js', './styles.css',
   './app.webmanifest', './icons/favicon.png', './icons/apple-touch.png',
-  './icons/app-192.png', './icons/app-512.png', './icons/maskable-512.png',
+  './icons/app-192.png', './icons/app-512.png', './icons/maskable-512.png', './images/oficina.webp',
 ];
 const assetUrls = new Set(assets.map(path => new URL(path, self.registration.scope).href));
 

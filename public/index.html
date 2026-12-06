@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#142d26">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="Encontre ajuda para consertar objetos em seu bairro.">
   <link rel="manifest" href="./app.webmanifest">
   <link rel="icon" href="./icons/favicon.png" type="image/png">
@@ -16,49 +17,91 @@
   <a class="skip" href="#pedidos">Ir para os pedidos</a>
   <header class="top">
     <div class="wrap top-inner">
-      <a class="brand" href="./"><img src="./icons/favicon.png" width="34" height="34" alt="">Conserta Bairro</a>
-      <nav aria-label="Conta e instalação">
-        <button id="install" class="button subtle" type="button">Instalar app</button>
+      <a class="brand" href="./"><img src="./icons/favicon.png" width="38" height="38" alt=""><span>Conserta Bairro</span></a>
+      <nav class="header-actions" aria-label="Conta e instalação">
+        <button id="install" class="button quiet" type="button" aria-label="Instalar app">
+          <span class="icon icon-download" aria-hidden="true"></span><span class="install-label">Instalar</span>
+        </button>
         <button id="account" class="button quiet" type="button">Entrar</button>
         <button id="sign-out" class="button quiet" type="button" hidden>Sair</button>
       </nav>
     </div>
   </header>
   <main>
-    <section class="intro">
-      <div class="wrap intro-inner">
-        <div>
-          <h1>Reparos no bairro</h1>
-          <p>Peça ajuda para consertar um objeto de casa ou ofereça um reparo a alguém da vizinhança.</p>
-          <button id="create" class="button primary" type="button">Abrir pedido <span aria-hidden="true">+</span></button>
+    <section id="intro" class="wrap intro" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <img class="intro-photo" src="./images/oficina.webp" width="1100" height="705" alt="" fetchpriority="high">
+        <div class="intro-copy">
+          <h1 id="intro-title">Reparos no bairro</h1>
+          <p>Peça ajuda para reparar um objeto ou ofereça ajuda a alguém do bairro.</p>
+          <button id="create" class="button primary" type="button">
+            <span class="icon icon-plus" aria-hidden="true"></span>Abrir pedido
+          </button>
         </div>
       </div>
     </section>
     <section class="wrap board" id="pedidos" aria-labelledby="board-title">
-      <div id="connection" class="notice" role="status" hidden></div>
-      <div id="feedback" class="notice" role="status" hidden></div>
       <div class="board-head">
-        <h2 id="board-title">Pedidos do bairro</h2>
-        <div class="tabs" aria-label="Lista de pedidos">
-          <button id="public-tab" type="button" aria-pressed="true">Painel público</button>
-          <button id="mine-tab" type="button" aria-pressed="false" hidden>Meus pedidos</button>
-          <button id="moderator-tab" type="button" aria-pressed="false" hidden>Denúncias</button>
+        <h2 id="board-title" tabindex="-1">Pedidos do bairro</h2>
+        <div class="board-tools">
+          <nav id="list-navigation" class="tabs" aria-label="Listas de pedidos" hidden>
+            <button id="public-tab" type="button" aria-pressed="true">Painel público</button>
+            <button id="mine-tab" type="button" aria-pressed="false" hidden>Meus pedidos</button>
+            <button id="moderator-tab" type="button" aria-pressed="false" hidden>Denúncias</button>
+          </nav>
+          <button id="create-in-mine" class="button solid" type="button" hidden>
+            <span class="icon icon-plus" aria-hidden="true"></span>Abrir pedido
+          </button>
         </div>
       </div>
-      <form id="filters" class="filters" role="search">
-        <label>Bairro <input name="district" type="search" placeholder="Buscar por bairro" maxlength="80"></label>
-        <label>Categoria <select name="category"><option value="">Todas as categorias</option></select></label>
-        <label>Situação <select name="status"><option value="">Todas as situações</option>
-          <option value="aberto">Aberto</option><option value="aceito">Aceito</option>
-          <option value="combinado">Combinado</option><option value="concluido">Concluído</option>
-          <option value="cancelado">Cancelado</option>
-        </select></label>
+      <div id="connection" class="notice" role="status" hidden></div>
+      <div id="feedback" class="notice notice-feedback" role="status" hidden></div>
+      <form id="filters" class="filters" role="search" aria-label="Filtrar pedidos" data-expanded="false">
+        <div class="search-row">
+          <label class="search-field">
+            <span class="sr-only">Bairro</span><span class="icon icon-search" aria-hidden="true"></span>
+            <input name="district" type="search" placeholder="Buscar por bairro" maxlength="80">
+          </label>
+          <button id="toggle-filters" class="button quiet" aria-expanded="false" aria-controls="filter-options" type="button">
+            <span class="icon icon-filter" aria-hidden="true"></span>Filtros
+            <span id="filter-badge" class="filter-badge" hidden></span>
+          </button>
+        </div>
+        <div id="filter-options" class="filter-options">
+          <label><span class="sr-only">Categoria</span>
+            <select name="category"><option value="">Todas as categorias</option></select>
+          </label>
+          <label><span class="sr-only">Situação</span>
+            <select name="status"><option value="">Todas as situações</option>
+              <option value="aberto">Aberto</option><option value="aceito">Aceito</option>
+              <option value="combinado">Combinado</option><option value="concluido">Concluído</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+        </div>
       </form>
-      <p id="count" class="count" role="status">Carregando pedidos…</p>
-      <div id="cards" class="cards"></div>
+      <div class="result-bar">
+        <p id="count" class="count" role="status">Carregando pedidos…</p>
+        <button id="clear-filters" class="button subtle" type="button" hidden>Limpar filtros</button>
+      </div>
+      <div id="cards" class="cards" aria-busy="true"></div>
     </section>
   </main>
   <footer class="wrap footer">Conserta Bairro · Práticas Extensionistas IV · UNOESC</footer>
+  <nav class="mobile-nav" aria-label="Navegação do app">
+    <button id="mobile-public" class="mobile-destination" type="button" aria-current="page">
+      <span class="nav-symbol"><span class="icon icon-list" aria-hidden="true"></span></span>
+      <span>Pedidos</span>
+    </button>
+    <button id="mobile-create" class="mobile-destination mobile-primary" type="button">
+      <span class="nav-symbol"><span class="icon icon-plus" aria-hidden="true"></span></span>
+      <span>Novo pedido</span>
+    </button>
+    <button id="mobile-account" class="mobile-destination" type="button">
+      <span class="nav-symbol"><span class="icon icon-user" aria-hidden="true"></span></span>
+      <span id="mobile-account-label">Conta</span>
+    </button>
+  </nav>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-head">
       <h2 id="dialog-title"></h2>
@@ -69,8 +112,16 @@
   </dialog>
   <template id="card">
     <article class="card">
-      <div class="meta"><span class="category"></span><span class="status"></span></div>
-      <h3></h3><p class="district"></p><p class="description"></p>
+      <div class="meta">
+        <span class="category"><span class="category-mark" aria-hidden="true"></span><span class="category-label"></span></span>
+        <span class="status"></span>
+      </div>
+      <div class="card-title">
+        <h3></h3>
+        <p class="district"><span class="icon icon-pin" aria-hidden="true"></span><span class="district-name"></span></p>
+      </div>
+      <p class="description"></p>
+      <div class="card-details" hidden></div>
       <div class="card-actions"></div>
     </article>
   </template>
