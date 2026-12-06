@@ -4,6 +4,12 @@ Práticas Extensionistas IV · UNOESC
 
 Bernardo Haro Massignani e Marcelo Schuermann
 
+## Ambiente publicado
+
+O projeto `conserta-bairro` está no Cloudflare Pages, ligado à branch `main` do repositório da disciplina. Cada atualização nessa branch dispara um build. O banco e o Auth ficam no projeto Conserta Bairro, no plano gratuito do Supabase, na região São Paulo (`sa-east-1`). A migração inicial foi executada pelo SQL Editor do projeto.
+
+A URL do site e a URL de retorno autorizada no Supabase Auth são iguais ao endereço público da PWA. O login e o registro de um pedido foram conferidos no site publicado com uma conta de avaliação já confirmada. O envio de e-mail para novos usuários externos exige um servidor SMTP próprio. [Aplicação publicada](https://conserta-bairro.pages.dev/) · [Envio de e-mail no Supabase](https://supabase.com/docs/guides/auth/auth-smtp)
+
 ## Serviços
 
 A configuração da Entrega 2 usa Cloudflare Pages para servir a PWA e Supabase para identificar usuários e armazenar pedidos. A interface é compilada com Node.js 22 e publicada pelo Pages em HTTPS. O navegador consulta o Supabase diretamente, também por HTTPS.
