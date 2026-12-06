@@ -10,6 +10,7 @@ O Conserta Bairro organiza pedidos de reparo na vizinhança. Quem precisa de aju
 
 ## Entrega 2
 
+- [Aplicação publicada](https://conserta-bairro.pages.dev/)
 - [Configuração da infraestrutura](docs/infraestrutura-entrega-2.md)
 - [Contrato da API](docs/api.md)
 - [Migração do Supabase](supabase/migrations/20261206000000_conserta_bairro.sql)
