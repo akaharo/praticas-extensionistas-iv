@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142d26">
+  <meta name="description" content="Encontre ajuda para consertar objetos em seu bairro.">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" href="./icons/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Conserta Bairro</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#pedidos">Ir para os pedidos</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><img src="./icons/favicon.png" width="34" height="34" alt="">Conserta Bairro</a>
+      <nav aria-label="Conta e instalação">
+        <button id="install" class="button subtle" type="button">Instalar app</button>
+        <button id="account" class="button quiet" type="button">Entrar</button>
+        <button id="sign-out" class="button quiet" type="button" hidden>Sair</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="wrap intro-inner">
+        <div>
+          <h1>Reparos no bairro</h1>
+          <p>Peça ajuda para consertar um objeto de casa ou ofereça um reparo a alguém da vizinhança.</p>
+          <button id="create" class="button primary" type="button">Abrir pedido <span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap board" id="pedidos" aria-labelledby="board-title">
+      <div id="connection" class="notice" role="status" hidden></div>
+      <div id="feedback" class="notice" role="status" hidden></div>
+      <div class="board-head">
+        <h2 id="board-title">Pedidos do bairro</h2>
+        <div class="tabs" aria-label="Lista de pedidos">
+          <button id="public-tab" type="button" aria-pressed="true">Painel público</button>
+          <button id="mine-tab" type="button" aria-pressed="false" hidden>Meus pedidos</button>
+          <button id="moderator-tab" type="button" aria-pressed="false" hidden>Denúncias</button>
+        </div>
+      </div>
+      <form id="filters" class="filters" role="search">
+        <label>Bairro <input name="district" type="search" placeholder="Buscar por bairro" maxlength="80"></label>
+        <label>Categoria <select name="category"><option value="">Todas as categorias</option></select></label>
+        <label>Situação <select name="status"><option value="">Todas as situações</option>
+          <option value="aberto">Aberto</option><option value="aceito">Aceito</option>
+          <option value="combinado">Combinado</option><option value="concluido">Concluído</option>
+          <option value="cancelado">Cancelado</option>
+        </select></label>
+      </form>
+      <p id="count" class="count" role="status">Carregando pedidos…</p>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+  <footer class="wrap footer">Conserta Bairro · Práticas Extensionistas IV · UNOESC</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <form method="dialog"><button class="button quiet" aria-label="Fechar">×</button></form>
+    </div>
+    <div id="dialog-body"></div>
+    <p id="dialog-feedback" role="status" hidden></p>
+  </dialog>
+  <template id="card">
+    <article class="card">
+      <div class="meta"><span class="category"></span><span class="status"></span></div>
+      <h3></h3><p class="district"></p><p class="description"></p>
+      <div class="card-actions"></div>
+    </article>
+  </template>
+</body>
+</html>

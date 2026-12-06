@@ -2,3 +2,10 @@ tmp/
 __pycache__/
 *.pyc
 Material de Apoio Diagramas.pdf
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/

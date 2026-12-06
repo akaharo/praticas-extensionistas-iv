@@ -1,0 +1,12 @@
+{
+  "name": "conserta-bairro",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node --check public/app.js && node --check public/api.js && node --check public/sw.js && node --check scripts/build.mjs && node --check scripts/serve.mjs"
+  }
+}
