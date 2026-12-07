@@ -18,6 +18,8 @@ O Conserta Bairro organiza pedidos de reparo na vizinhança. Quem precisa de aju
 
 O painel se adapta às telas de computador e celular. A PWA pode ser instalada pelo menu do navegador. Depois de uma consulta on-line, o painel abre a última lista pública sem conexão. As alterações são gravadas na API quando há internet. O contato informado no formulário só aparece aos participantes.
 
+A interface usa HTML, CSS e JavaScript. As funções da API são escritas em SQL e PL/pgSQL para o PostgreSQL do Supabase. O script Python em `tools/` gera o PDF da Entrega 1.
+
 A foto da oficina é de [s w, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Woodworking_workshop_%28Unsplash%29.jpg), sob licença CC0.
 
 ### Executar localmente

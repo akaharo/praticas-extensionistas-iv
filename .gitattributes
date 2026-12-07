@@ -1,0 +1,4 @@
+public/*.html linguist-detectable -linguist-generated -linguist-vendored
+public/*.css linguist-detectable -linguist-generated -linguist-vendored
+public/*.js linguist-detectable -linguist-generated -linguist-vendored
+supabase/**/*.sql linguist-language=PLpgSQL linguist-detectable
