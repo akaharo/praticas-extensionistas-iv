@@ -12,7 +12,7 @@ O Conserta Bairro organiza pedidos de reparo na vizinhança. Quem precisa de aju
 
 - [Slides em PowerPoint](doc/Conserta_Bairro_Apresentacao.pptx)
 - [Slides em PDF](output/pdf/Conserta_Bairro_Slides.pdf)
-- [Vídeo da apresentação (MP4)](https://github.com/akaharo/praticas-extensionistas-iv/releases/download/apresentacao-conserta-bairro/Conserta_Bairro_Video_Apresentacao.mp4)
+- [Vídeo da apresentação (MP4)](doc/Conserta_Bairro_Video_Apresentacao.mp4)
 
 ## Entrega 2
 
