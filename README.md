@@ -8,6 +8,12 @@ Bernardo Haro Massignani e Marcelo Schuermann
 
 O Conserta Bairro organiza pedidos de reparo na vizinhança. Quem precisa de ajuda publica o objeto, o bairro e uma descrição. Um voluntário aceita o pedido e combina um local público para o encontro. Os participantes acompanham o andamento em **Meus pedidos**.
 
+## Apresentação da socialização
+
+- [Slides em PowerPoint](doc/Conserta_Bairro_Apresentacao.pptx)
+- [Slides em PDF](output/pdf/Conserta_Bairro_Slides.pdf)
+- [Vídeo da apresentação (MP4)](https://github.com/akaharo/praticas-extensionistas-iv/releases/download/apresentacao-conserta-bairro/Conserta_Bairro_Video_Apresentacao.mp4)
+
 ## Entrega 2
 
 - [Aplicação publicada](https://conserta-bairro.pages.dev/)
